@@ -81,7 +81,7 @@ public class ReSlotGameNormalTests
         },new SpecifyNumberGenerator ([0, 0, 0, 0, 0]), new PayTable());
         var user = new User("Roy");
         user.SetBet(1000);
-        Assert.ThrowsAny<InsufficientExecutionStackException>(() => user.Spin(slot,10000));
+        Assert.ThrowsAny<InsufficientFundsException>(() => user.Spin(slot,10000));
     }
 
     [Fact]

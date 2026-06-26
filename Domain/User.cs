@@ -25,7 +25,7 @@ public class User
     public void Spin(ISlotMachine slot, int bet)
     {
         if(bet <=0)throw new InvalidBetException();
-        if (_money < bet) throw new InsufficientExecutionStackException("沒錢還想玩?");
+        if (_money < bet) throw new InsufficientFundsException();
         _money -= bet;
         var win = slot.Calculate(bet);
         _money += win;

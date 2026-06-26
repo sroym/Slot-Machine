@@ -30,7 +30,7 @@ public class LoginApplicationServiceTests
     {
         var mockRepo = new Mock<UserRepositoryGateway>();
         var mockJwt = new Mock<IJwtService>();
-        mockRepo.Setup(r => r.FindFromUsername("WrongUser")).Returns((User)null);
+        mockRepo.Setup(r => r.FindFromUsernameAndPassword("WrongUser", "password7777")).Returns((User)null);
         
         var service = new LoginApplicationService(mockRepo.Object, mockJwt.Object);
         Assert.ThrowsAny<InvalidCredentialsException>(() => service.Login("WrongUser", "password7777"));
