@@ -33,7 +33,7 @@ public class LoginApplicationServiceTests
         mockRepo.Setup(r => r.FindFromUsername("WrongUser")).Returns((User)null);
         
         var service = new LoginApplicationService(mockRepo.Object, mockJwt.Object);
-        Assert.ThrowsAny<NotFoundUserException>(() => service.Login("WrongUser", "password7777"));
+        Assert.ThrowsAny<InvalidCredentialsException>(() => service.Login("WrongUser", "password7777"));
     }
     [Fact]
     public void Login_WithWrongPassword_ShouldThrow()
@@ -43,7 +43,7 @@ public class LoginApplicationServiceTests
         mockRepo.Setup(r => r.FindFromUsernameAndPassword("Roy", "wrongpassword")).Returns((User)null);
     
         var service = new LoginApplicationService(mockRepo.Object, mockJwt.Object);
-        Assert.ThrowsAny<NotFoundUserException>(() => service.Login("Roy", "wrongpassword"));
+        Assert.ThrowsAny<InvalidCredentialsException>(() => service.Login("Roy", "wrongpassword"));
     }
 }
 
