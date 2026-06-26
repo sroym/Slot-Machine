@@ -47,4 +47,16 @@ public class SpinControllerTests
         
         Assert.IsType<BadRequestObjectResult>(result);
     }
+
+    [Fact]
+    public void Spin_WhenInvalidBet_ShouldReturn400()
+    {
+        var mockService = new Mock<ISpinService>();
+        mockService.Setup(s => s.Spin(10)).Throws<InvalidBetException>();
+        var controller = new SlotController(mockService.Object);
+        
+        var result = controller.Spin(10);
+        
+        Assert.IsType<BadRequestObjectResult>(result);
+    }
 }

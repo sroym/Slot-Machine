@@ -26,11 +26,11 @@ public class LoginControllerTests
     public void Login_WithWrongCredentials_ShouldReturn400()
     {
         var mockService = new Mock<ILoginApplicationService>();
-        mockService.Setup(s => s.Login("Roy", "wrong")).Throws<NotFoundUserException>();
+        mockService.Setup(s => s.Login("Roy", "wrong")).Throws<InvalidCredentialsException>();
         var controller = new LoginController(mockService.Object);
         
         var result = controller.Login(new LoginController.LoginRequest { Username = "Roy", Password = "wrong" });
         
-        Assert.IsType<BadRequestObjectResult>(result);
+        Assert.IsType<UnauthorizedObjectResult>(result);
     }
 }

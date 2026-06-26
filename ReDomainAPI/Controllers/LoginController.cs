@@ -1,6 +1,7 @@
+using Application.Exceptions;
 using Application.Services.Login;
 using Microsoft.AspNetCore.Http.HttpResults;
-
+using Application.Exceptions;
 namespace ReDomainAPI.Controllers;
 using Microsoft.AspNetCore.Mvc;
 using Domain;
@@ -23,6 +24,10 @@ public class LoginController:ControllerBase
         {
             var token = _loginService.Login(request.Username, request.Password);
             return Ok(token);
+        }
+        catch (InvalidCredentialsException)
+        {
+            return Unauthorized("帳號或密碼錯誤");
         }
         catch (Exception e){
             return BadRequest(e.Message);

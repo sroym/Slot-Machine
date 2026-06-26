@@ -23,7 +23,7 @@ public class UserController(IGetUserService getUserService) : ControllerBase
         }
         catch (NotFoundUserException)
         {
-            return BadRequest("User not found");
+            return Unauthorized("User not found");
         }
     }
     

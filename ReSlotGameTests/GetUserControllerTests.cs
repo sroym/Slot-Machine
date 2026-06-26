@@ -17,7 +17,7 @@ public class GetUserControllerTests
         
         var res = controller.Get();
         
-        Assert.True(res.Result is BadRequestObjectResult);
+        Assert.True(res.Result is UnauthorizedObjectResult);
     }
     
     
