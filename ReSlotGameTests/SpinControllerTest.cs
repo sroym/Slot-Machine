@@ -3,6 +3,7 @@ using Application.Services.Spin;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using ReDomainAPI.Controllers;
+using Domain;
 
 namespace ReSlotGameTests;
 
@@ -32,6 +33,18 @@ public class SpinControllerTests
 
         var result = controller.Spin(10);
 
+        Assert.IsType<BadRequestObjectResult>(result);
+    }
+
+    [Fact]
+    public void Spin_WhenInsufficientFunds_ShouldReturn400()
+    {
+        var mockService = new Mock<ISpinService>();
+        mockService.Setup(s => s.Spin(10)).Throws<InsufficientFundsException>();
+        var controller = new SlotController(mockService.Object);
+        
+        var result = controller.Spin(10);
+        
         Assert.IsType<BadRequestObjectResult>(result);
     }
 }

@@ -81,7 +81,7 @@ public class ReSlotGameNormalTests
         },new SpecifyNumberGenerator ([0, 0, 0, 0, 0]), new PayTable());
         var user = new User("Roy");
         user.SetBet(1000);
-        Assert.ThrowsAny<Exception>(() => user.Spin(slot,10000));
+        Assert.ThrowsAny<InsufficientExecutionStackException>(() => user.Spin(slot,10000));
     }
 
     [Fact]
@@ -114,7 +114,7 @@ public class ReSlotGameNormalTests
                 new List<string>() { "7", "7", "7" },
                 new List<string>() { "7", "7", "7" },
             },new SpecifyNumberGenerator([0, 0, 0, 0, 0]), new PayTable());
-        Assert.ThrowsAny<Exception>(() => user.Spin(slot, 0));
+        Assert.ThrowsAny<InvalidBetException>(() => user.Spin(slot, 0));
     }
     [Fact]
     public void should_throw_when_bet_is_negative()
@@ -129,7 +129,7 @@ public class ReSlotGameNormalTests
                 new List<string>() { "7", "7", "7" },
                 new List<string>() { "7", "7", "7" },
             },new SpecifyNumberGenerator([0, 0, 0, 0, 0]), new PayTable());
-        Assert.ThrowsAny<Exception>(() => user.Spin(slot, -10));
+        Assert.ThrowsAny<InvalidBetException>(() => user.Spin(slot, -10));
     }
 }
 
