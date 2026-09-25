@@ -48,7 +48,8 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<UserRepositoryGateway, SqlUserRepository>();
 builder.Services.AddScoped<IGetUserService, GetUserService>();
 
-builder.Services.AddSingleton<IJwtService>(new JwtService("my-secret-key-is-long-enough-32chars!"));
+var secretKey = builder.Configuration["JwtSettings:SecretKey"]!;
+builder.Services.AddSingleton<IJwtService>(new JwtService(secretKey));
 
 
 builder.Services.AddSingleton<User>(_ =>
