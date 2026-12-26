@@ -20,6 +20,19 @@ public class ScreenTests
         Assert.Equal(new List<int>() {2, 0, 4, 1, 3}, screen.GetStopIndexes());
     }
     [Fact]
+    public void GetScreen_WhenStopIsLastPosition_WrapsToStartOfReel()
+    {
+        var reels = Enumerable.Range(0, 5)
+            .Select(_ => new List<string> { "Cherry", "Bell", "Seven", "Star" })
+            .ToList();
+
+        var screen = new Screen(reels, new SpecifyNumberGenerator([3, 3, 3, 3, 3]));
+
+        Assert.All(screen.Wheels, column =>
+            Assert.Equal(new[] { "Star", "Cherry", "Bell" }, column));
+    }
+
+    [Fact]
     public void GetScreen_ShouldReturnCorrectSymbols()
     {
         var wheels = new List<List<string>>()

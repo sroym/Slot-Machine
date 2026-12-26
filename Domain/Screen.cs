@@ -20,9 +20,13 @@ public class Screen
         {
             int nextPosition = _numberGenerator.Generate();
             StopIndexes.Add(nextPosition);
-            var column = wheels[i].Concat(wheels[i])
-                .ToList()
-                .GetRange(nextPosition, 3);
+            var reel = wheels[i];
+            if (reel.Count < 3 || nextPosition < 0 || nextPosition >= reel.Count)
+                throw new ArgumentOutOfRangeException(nameof(wheels), "Invalid reel or stop index.");
+
+            var column = Enumerable.Range(0, 3)
+                .Select(offset => reel[(nextPosition + offset) % reel.Count])
+                .ToList();
             screen.Add(column);
         }
 
