@@ -10,6 +10,15 @@ using Application.Services.Login;
 using Application.Services.Spin;
 var builder = WebApplication.CreateBuilder(args);
 
+// 金鑰不寫在程式碼或 appsettings.json，開發時放在 user-secrets。
+// 產生和驗證 Token 共用這一把，沒設定就不啟動。
+var secretKey = builder.Configuration["JwtSettings:SecretKey"];
+if (string.IsNullOrWhiteSpace(secretKey) || Encoding.UTF8.GetByteCount(secretKey) < 32)
+{
+    throw new InvalidOperationException(
+        "缺少 JwtSettings:SecretKey，或長度不足 32 bytes。請用 dotnet user-secrets 設定後再啟動。");
+}
+
 builder.Services.AddControllers();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -18,7 +27,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         {
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes("my-secret-key-is-long-enough-32chars!")),
+                Encoding.UTF8.GetBytes(secretKey)),
             ValidateIssuer = false,
             ValidateAudience = false,
         };
@@ -48,7 +57,6 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<UserRepositoryGateway, SqlUserRepository>();
 builder.Services.AddScoped<IGetUserService, GetUserService>();
 
-var secretKey = builder.Configuration["JwtSettings:SecretKey"]!;
 builder.Services.AddSingleton<IJwtService>(new JwtService(secretKey));
 
 

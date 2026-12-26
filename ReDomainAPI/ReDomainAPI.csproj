@@ -4,6 +4,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>slot-machine-78990f94-d960-4c9b-bab9-c91981c9b4df</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
