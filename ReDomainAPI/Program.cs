@@ -80,6 +80,19 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// 開發環境啟動時自動更新資料庫結構，失敗就不啟動。
+if (app.Environment.IsDevelopment())
+{
+    var connectionString = app.Configuration.GetConnectionString("SlotMachine");
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        throw new InvalidOperationException(
+            "缺少 ConnectionStrings:SlotMachine。請用 dotnet user-secrets 設定後再啟動。");
+    }
+
+    DatabaseMigrator.Migrate(connectionString);
+}
+
 
 app.UseSwagger();
 app.UseSwaggerUI();
