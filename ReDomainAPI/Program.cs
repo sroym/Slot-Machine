@@ -7,6 +7,7 @@ using ReDomainAPI.Middlewares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Application.Services.Login;
+using Application.Services.Register;
 using Application.Services.Spin;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +40,8 @@ builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<ILoginApplicationService, LoginApplicationService>();
+builder.Services.AddScoped<IRegisterService, RegisterService>();
+builder.Services.AddSingleton<IPasswordHasher, IdentityPasswordHasher>();
 builder.Services.AddScoped<ISpinService, SpinService>();
 builder.Services.AddScoped<ISlotMachine>(_ => new SlotMachine(
     new List<List<string>>()
