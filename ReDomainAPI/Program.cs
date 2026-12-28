@@ -65,13 +65,6 @@ builder.Services.AddScoped<IGetUserService, GetUserService>();
 builder.Services.AddSingleton<IJwtService>(new JwtService(secretKey));
 
 
-builder.Services.AddSingleton<User>(_ =>
-{
-    var user = new User("Roy");
-    user.SetBet(1000);
-    return user;
-});
-
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular",
