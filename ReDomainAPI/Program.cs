@@ -54,7 +54,9 @@ builder.Services.AddScoped<ISlotMachine>(_ => new SlotMachine(
 ));
 
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<UserRepositoryGateway, SqlUserRepository>();
+builder.Services.AddScoped<UserRepositoryGateway>(_ => new SqlUserRepository(
+    builder.Configuration.GetConnectionString("SlotMachine")
+    ?? throw new InvalidOperationException("缺少 ConnectionStrings:SlotMachine。")));
 builder.Services.AddScoped<IGetUserService, GetUserService>();
 
 builder.Services.AddSingleton<IJwtService>(new JwtService(secretKey));

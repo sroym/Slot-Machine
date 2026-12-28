@@ -147,4 +147,7 @@ public class FakeUserRepository : UserRepositoryGateway
         user.SetBet(1000);
         return user;
     }
+    public void AddUser(string username, string passwordHash, int balance)
+    {
+    }
 }
